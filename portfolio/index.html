@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>KANAのポートフォリオ作品</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="screen" id="start-screen" style="position: relative; display: inline-block;">
+    <img id="game-image" src="screen1.png" alt="ゲーム画面" style="width: 100%; max-width: 400px; display: block;">
+    
+    <!-- ボタン1（左/START/戻る） -->
+    <a href="javascript:void(0)" id="btn-left" onclick="choose('LEFT')" style="position: absolute; cursor: pointer;"></a>
+
+    <!-- ボタン2（右/CONTINUE/B分岐） -->
+    <a href="javascript:void(0)" id="btn-right" onclick="choose('RIGHT')" style="position: absolute; cursor: pointer;"></a>
+
+    <!-- ボタン3（中/SETTINGS/HOME） -->
+    <a href="javascript:void(0)" id="btn-mid" onclick="choose('MID')" style="position: absolute; cursor: pointer;"></a>
+</div>
+       <script>
+    let currentStep = 1;
+
+    function choose(input) {
+        const image = document.getElementById('game-image');
+        const left = document.getElementById('btn-left');
+        const right = document.getElementById('btn-right');
+        const mid = document.getElementById('btn-mid');
+
+        if (currentStep === 1) {
+            // --- screen1の処理 ---
+            if (input === 'LEFT') { // START
+                image.src = 'screen2.png';
+                currentStep = 2;
+            } else if (input === 'RIGHT') { // CONTINUE
+                image.src = 'screen2.png'; // 2枚目へ
+                currentStep = 2;
+            } else if (input === 'MID') { // SETTINGS
+                image.src = 'screen5.png'; // 設定画面へ
+                currentStep = 5;
+            }
+        } 
+        else if (currentStep === 2) {
+            // --- screen2の分岐処理 ---
+            if (input === 'LEFT') {
+                image.src = 'screen3.png'; // Aルート
+                currentStep = 3;
+            } else {
+                image.src = 'screen4.png'; // Bルート
+                currentStep = 4;
+            }
+        }
+        else if (currentStep === 3) {
+            // --- screen3から戻る処理 ---
+            image.src = 'screen1.png';
+            currentStep = 1;
+        }
+        else if (currentStep === 5) {
+            // --- screen5（設定）から戻る処理 ---
+            if (input === 'MID') { // HOMEボタン
+                image.src = 'screen1.png';
+                currentStep = 1;
+            }
+        }
+
+        // 最後にボタンの位置を更新
+        updateButtons();
+    }
+
+    function updateButtons() {
+        const left = document.getElementById('btn-left');
+        const right = document.getElementById('btn-right');
+        const mid = document.getElementById('btn-mid');
+
+        // 一旦全部消してから、必要なものだけ出す
+        left.style.display = 'none';
+        right.style.display = 'none';
+        mid.style.display = 'none';
+
+        if (currentStep === 1) {
+            // screen1: ボタン3つ
+            setPos(left, '71%', '50%', '120px', '40px'); // START
+            setPos(right, '81%', '50%', '120px', '40px'); // CONTINUE
+            setPos(mid, '91%', '50%', '120px', '40px'); // SETTINGS
+        } else if (currentStep === 2) {
+            // screen2: 分岐AとB
+            setPos(left, '53%', '50%', '120px', '50px'); 
+            setPos(right, '63%', '50%', '120px', '50px');
+        } else if (currentStep === 3) {
+            // screen3: 「戻る」ボタン
+            setPos(left, '60%', '50%', '200px', '50px');
+        } else if (currentStep === 5) {
+            // screen5: 「HOME」ボタン
+            setPos(mid, '95%', '80%', '150px', '50px');
+        }
+    }
+
+    function setPos(btn, top, left, w, h) {
+        btn.style.display = 'block';
+        btn.style.top = top;
+        btn.style.left = left;
+        btn.style.width = w;
+        btn.style.height = h;
+        btn.style.transform = 'translate(-50%, -50%)';
+        //btn.style.background = 'rgba(255, 0, 0, 0.3)'; // 位置調整する時はここを復活さ
+    }
+
+    // 最初の一回を実行
+    updateButtons();
+</script>
+</body>
+</html>
